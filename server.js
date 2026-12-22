@@ -10,11 +10,11 @@ async function available(){
     return (await r.json()).models.some(m=>m.name===localModel)
   }catch{return false}
 }
-const files = {'/':'index.html','/app.js':'app.js','/lake.svg':'lake.svg'}
+const files = {'/style.css':'style.css','/alpine.jpg':'alpine.jpg','/':'index.html','/app.js':'app.js','/lake.svg':'lake.svg'}
 http.createServer(async (req,res)=>{
   const json=(status,obj)=>res.writeHead(status,{'Content-Type':'application/json'}).end(JSON.stringify(obj))
   if(req.method==='GET' && Object.hasOwn(files,req.url)){
-    res.setHeader('Content-Type',({'/':'text/html; charset=utf-8','/app.js':'text/javascript','/lake.svg':'image/svg+xml'})[req.url])
+    res.setHeader('Content-Type',({'/style.css':'text/css','/alpine.jpg':'image/jpeg','/':'text/html; charset=utf-8','/app.js':'text/javascript','/lake.svg':'image/svg+xml'})[req.url])
     return res.end(fs.readFileSync(require('path').join(__dirname,files[req.url])))
   }
   if(req.url==='/mode') return json(200,{live:await available(),provider:key?'OpenAI':'Local AI'})
