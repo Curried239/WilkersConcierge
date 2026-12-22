@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wilkers · Private Concierge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#123b39;font:15px Arial,sans-serif}button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:10px;border-radius:24px}button:hover{background:#e7e7dd}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 6%;background:#fffdf8}strong{font:26px Georgia;letter-spacing:5px}small{display:block;font:10px Arial;letter-spacing:3px;margin-top:4px}nav{font-size:14px}.primary{background:#123b39;color:white;padding:13px 20px}.primary:hover{background:#25605c}
+main{text-align:center;background:url(lake.svg) center/cover;height:clamp(430px,56vh,610px);padding:9vh 16px 0}h1,h2{font:normal clamp(42px,5vw,80px)/1.06 Georgia;margin:22px 0 15px;letter-spacing:-.04em}h2{font-size:32px}em{font-weight:400}main p{font-size:17px}section{width:min(850px,92%);margin:-74px auto 40px;position:relative}
+form,article,dialog{background:#fffefa;border:1px solid #deddd3;border-radius:22px;padding:18px;box-shadow:0 10px 36px #17363215}
+textarea{width:100%;resize:none;border:none;background:none;padding:6px;font-size:17px;outline-color:#bc9558}form .row{justify-content:flex-end}#mode{margin-right:auto;font-size:13px;color:#566862}#mode:before{content:'●';color:#ad8548;margin:0 7px}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}.round{height:46px;width:46px;padding:0;border:1px solid #ddd9ce}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}#choices button{border:1px solid #dedbd1;border-radius:15px;padding:23px 6px;font:19px Georgia}#choices svg{display:block;margin:0 auto 12px;color:#926a34;width:29px;height:29px}
+footer{text-align:center;color:#616e69;font-size:13px;margin:22px auto}article{margin-bottom:15px;max-height:54vh;overflow:auto}article p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:14px;background:#f1eee4;border-radius:16px;width:fit-content;max-width:86%}.user{margin-left:auto;background:#174844;color:white}body.active main{display:none}body.active section{margin-top:25px}dialog{width:min(500px,94%);color:inherit}dialog::backdrop{background:#092f30aa}dialog div{border-bottom:1px solid #ddd}dialog button{overflow-wrap:anywhere}#notice{text-align:center;margin:12px}button:disabled{opacity:.5} [aria-pressed=true]{background:#d7e6dd}
+@media(max-width:650px){header{padding:14px 3%}strong{font-size:18px;letter-spacing:3px}small{font-size:8px;letter-spacing:1.6px}nav{gap:0;font-size:12px}nav button{padding:8px}nav .primary{padding:11px}main{padding-top:68px}main p{font-size:15px}#choices{grid-template-columns:1fr 1fr;gap:10px}#choices button{font-size:17px;padding:15px 4px}form{padding:12px}.row{gap:5px}#mode{font-size:11px}}
+</style>
+<header><div><strong>WILKERS</strong><small>PRIVATE CONCIERGE</small></div><nav><button id="trips">My trips</button><button id="save" hidden>Save trip</button><button class="primary" id="fresh">＋ New trip</button></nav></header>
+<main><small>✦ &nbsp; YOUR PERSONAL CONCIERGE &nbsp; ✦</small><h1>Where shall we <em>go?</em></h1><p>From a suite on Lake Como to a flight home, just ask.</p></main>
+<section>
+<article hidden aria-live="polite"></article>
+<form><textarea maxlength="2500" aria-label="Travel request" placeholder="Tell me about your next escape…" rows="2" required></textarea>
+<div class="row"><span id="mode">Demo mode</span>
+<button type="button" id="sound" class="round" aria-label="Read replies aloud" aria-pressed="false" title="Read replies aloud"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button type="button" id="mic" class="round" aria-label="Speak" title="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></button>
+<button class="primary round" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div></form>
+<div role="status" id="notice"></div><div id="choices"></div>
+<footer>AI suggestions are unverified · Drafts stay on this device · No reservations are made.</footer></section>
+<dialog><div class="row"><h2>My trips</h2><button onclick="this.closest('dialog').close()">Close</button></div><aside></aside></dialog>
+<script src="app.js"></script></html>
+
